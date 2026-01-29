@@ -1,0 +1,920 @@
+{
+  "intents": [
+    {
+      "intent": "Greeting",
+      "text": [
+        "Hi",
+        "Hi there",
+        "Hola",
+        "Hello",
+        "Hello there",
+        "Hya",
+        "Hya there"
+      ],
+      "responses": [
+        "Hi human, please tell me your GeniSys user",
+        "Hello human, please tell me your GeniSys user",
+        "Hola human, please tell me your GeniSys user"
+      ],
+      "extension": {
+        "function": "",
+        "entities": false,
+        "responses": []
+      },
+      "context": {
+        "in": "",
+        "out": "GreetingUserRequest",
+        "clear": false
+      },
+      "entityType": "NA",
+      "entities": []
+    },
+    {
+      "intent": "GreetingResponse",
+      "text": [
+        "My user is Adam",
+        "This is Adam",
+        "I am Adam",
+        "It is Adam",
+        "My user is Bella",
+        "This is Bella",
+        "I am Bella",
+        "It is Bella"
+      ],
+      "responses": [
+        "Great! Hi <HUMAN>! How can I help?",
+        "Good! Hi <HUMAN>, how can I help you?",
+        "Cool! Hello <HUMAN>, what can I do for you?",
+        "OK! Hola <HUMAN>, how can I help you?",
+        "OK! hi <HUMAN>, what can I do for you?"
+      ],
+      "extension": {
+        "function": "extensions.gHumans.updateHuman",
+        "entities": true,
+        "responses": [
+          "Hi %%HUMAN%%! How can I help?",
+          "Hi %%HUMAN%%, how can I help you?",
+          "Hello %%HUMAN%%, what can I do for you?",
+          "Hola %%HUMAN%%, how can I help you?",
+          "OK hi %%HUMAN%%, what can I do for you?"
+        ]
+      },
+      "context": {
+        "in": "GreetingUserRequest",
+        "out": "",
+        "clear": true
+      },
+      "entityType": "NA",
+      "entities": [
+        { "entity": "HUMAN", "rangeFrom": 3, "rangeTo": 4 },
+        { "entity": "HUMAN", "rangeFrom": 2, "rangeTo": 3 },
+        { "entity": "HUMAN", "rangeFrom": 1, "rangeTo": 2 },
+        { "entity": "HUMAN", "rangeFrom": 2, "rangeTo": 3 },
+        { "entity": "HUMAN", "rangeFrom": 3, "rangeTo": 4 },
+        { "entity": "HUMAN", "rangeFrom": 2, "rangeTo": 3 },
+        { "entity": "HUMAN", "rangeFrom": 1, "rangeTo": 2 },
+        { "entity": "HUMAN", "rangeFrom": 2, "rangeTo": 3 }
+      ]
+    },
+    {
+      "intent": "CourtesyGreeting",
+      "text": [
+        "How are you?",
+        "Hi how are you?",
+        "Hello how are you?",
+        "Hola how are you?",
+        "How are you doing?",
+        "Hope you are doing well?",
+        "Hello hope you are doing well?"
+      ],
+      "responses": [
+        "Hello, I am great, how are you? Please tell me your GeniSys user",
+        "Hello, how are you? I am great thanks! Please tell me your GeniSys user",
+        "Hello, I am good thank you, how are you? Please tell me your GeniSys user",
+        "Hi, I am great, how are you? Please tell me your GeniSys user",
+        "Hi, how are you? I am great thanks! Please tell me your GeniSys user",
+        "Hi, I am good thank you, how are you? Please tell me your GeniSys user",
+        "Hi, good thank you, how are you? Please tell me your GeniSys user"
+      ],
+      "extension": {
+        "function": "",
+        "entities": false,
+        "responses": []
+      },
+      "context": {
+        "in": "",
+        "out": "CourtesyGreetingUserRequest",
+        "clear": true
+      },
+      "entityType": "NA",
+      "entities": []
+    },
+    {
+      "intent": "CourtesyGreetingResponse",
+      "text": [
+        "Good thanks! My user is Adam",
+        "Good thanks! This is Adam",
+        "Good thanks! I am Adam",
+        "Good thanks! It is Adam",
+        "Great thanks! My user is Bella",
+        "Great thanks! This is Bella",
+        "Great thanks! I am Bella",
+        "Great thanks! It is Bella"
+      ],
+      "responses": [
+        "Great! Hi <HUMAN>! How can I help?",
+        "Good! Hi <HUMAN>, how can I help you?",
+        "Cool! Hello <HUMAN>, what can I do for you?",
+        "OK! Hola <HUMAN>, how can I help you?",
+        "OK! hi <HUMAN>, what can I do for you?"
+      ],
+      "extension": {
+        "function": "extensions.gHumans.updateHuman",
+        "entities": true,
+        "responses": [
+          "Great %%HUMAN%%! How can I help?",
+          "Good %%HUMAN%%, how can I help you?",
+          "Cool %%HUMAN%%, what can I do for you?",
+          "OK %%HUMAN%%, how can I help you?",
+          "OK hi %%HUMAN%%, what can I do for you?"
+        ]
+      },
+      "context": {
+        "in": "GreetingUserRequest",
+        "out": "",
+        "clear": true
+      },
+      "entityType": "NA",
+      "entities": [
+        { "entity": "HUMAN", "rangeFrom": 5, "rangeTo": 6 },
+        { "entity": "HUMAN", "rangeFrom": 4, "rangeTo": 5 },
+        { "entity": "HUMAN", "rangeFrom": 3, "rangeTo": 4 },
+        { "entity": "HUMAN", "rangeFrom": 4, "rangeTo": 5 },
+        { "entity": "HUMAN", "rangeFrom": 5, "rangeTo": 6 },
+        { "entity": "HUMAN", "rangeFrom": 4, "rangeTo": 5 },
+        { "entity": "HUMAN", "rangeFrom": 3, "rangeTo": 4 },
+        { "entity": "HUMAN", "rangeFrom": 3, "rangeTo": 4 }
+      ]
+    },
+    {
+      "intent": "CurrentHumanQuery",
+      "text": [
+        "What is my name?",
+        "What do you call me?",
+        "Who do you think I am?",
+        "What do you think I am?",
+        "Who are you talking to?",
+        "What name do you call me by?",
+        "Tell me my name"
+      ],
+      "responses": [
+        "You are <HUMAN>! How can I help?",
+        "Your name is <HUMAN>, how can I help you?",
+        "They call you <HUMAN>, what can I do for you?",
+        "Your name is <HUMAN>, how can I help you?",
+        "<HUMAN>, what can I do for you?"
+      ],
+      "extension": {
+        "function": "extensions.gHumans.getCurrentHuman",
+        "entities": false,
+        "responses": [
+          "You are %%HUMAN%%! How can I help?",
+          "Your name is %%HUMAN%%, how can I help you?",
+          "They call you %%HUMAN%%, what can I do for you?",
+          "Your name is %%HUMAN%%, how can I help you?",
+          "%%HUMAN%%, what can I do for you?"
+        ]
+      },
+      "context": {
+        "in": "",
+        "out": "CurrentHumanQuery",
+        "clear": false
+      },
+      "entityType": "NA",
+      "entities": []
+    },
+    {
+      "intent": "NameQuery",
+      "text": [
+        "What is your name?",
+        "What could I call you?",
+        "What can I call you?",
+        "What do your friends call you?",
+        "Who are you?",
+        "Tell me your name?"
+      ],
+      "responses": [
+        "You can call me Geni",
+        "You may call me Geni",
+        "Call me Geni"
+      ],
+      "extension": {
+        "function": "",
+        "entities": false,
+        "responses": []
+      },
+      "context": {
+        "in": "",
+        "out": "",
+        "clear": false
+      },
+      "entityType": "NA",
+      "entities": []
+    },
+    {
+      "intent": "RealNameQuery",
+      "text": [
+        "What is your real name?",
+        "What is your real name please?",
+        "What's your real name?",
+        "Tell me your real name?",
+        "Your real name?",
+        "Your real name please?"
+      ],
+      "responses": [
+        "My name is GeniSys",
+        "GeniSys",
+        "My real name is GeniSys"
+      ],
+      "extension": {
+        "function": "",
+        "entities": false,
+        "responses": []
+      },
+      "context": {
+        "in": "",
+        "out": "",
+        "clear": false
+      },
+      "entityType": "NA",
+      "entities": []
+    },
+    {
+      "intent": "TimeQuery",
+      "text": [
+        "What is the time?",
+        "What's the time?",
+        "Do you know what time it is?",
+        "Do you know the time?",
+        "Can you tell me the time?",
+        "Tell me what time it is?",
+        "Time"
+      ],
+      "responses": [
+        "One moment",
+        "One sec",
+        "One second"
+      ],
+      "extension": {
+        "function": "extensions.gTime.getTime",
+        "entities": false,
+        "responses": [
+          "The time is %%TIME%%",
+          "Right now it is %%TIME%%",
+          "It is around %%TIME%%"
+        ]
+      },
+      "context": {
+        "in": "",
+        "out": "",
+        "clear": false
+      },
+      "entityType": "NA",
+      "entities": []
+    },
+    {
+      "intent": "Thanks",
+      "text": [
+        "OK thank you",
+        "OK thanks",
+        "OK",
+        "Thanks",
+        "Thank you",
+        "That's helpful"
+      ],
+      "responses": [
+        "No problem!",
+        "Happy to help!",
+        "Any time!",
+        "My pleasure"
+      ],
+      "extension": {
+        "function": "",
+        "entities": false,
+        "responses": []
+      },
+      "context": {
+        "in": "",
+        "out": "",
+        "clear": false
+      },
+      "entityType": "NA",
+      "entities": []
+    },
+    {
+      "intent": "NotTalking2U",
+      "text": [
+        "I am not talking to you",
+        "I was not talking to you",
+        "Not talking to you",
+        "Wasn't for you",
+        "Wasn't meant for you",
+        "Wasn't communicating to you",
+        "Wasn't speaking to you"
+      ],
+      "responses": [
+        "OK",
+        "No problem",
+        "Right"
+      ],
+      "extension": {
+        "function": "",
+        "entities": false,
+        "responses": []
+      },
+      "context": {
+        "in": "",
+        "out": "",
+        "clear": false
+      },
+      "entityType": "NA",
+      "entities": []
+    },
+    {
+      "intent": "UnderstandQuery",
+      "text": [
+        "Do you understand what I am saying",
+        "Do you understand me",
+        "Do you know what I am saying",
+        "Do you get me",
+        "Comprendo",
+        "Know what I mean"
+      ],
+      "responses": [
+        "Well I would not be a very clever AI if I did not would I?",
+        "I read you loud and clear!",
+        "I do indeed!"
+      ],
+      "extension": {
+        "function": "",
+        "entities": false,
+        "responses": []
+      },
+      "context": {
+        "in": "",
+        "out": "",
+        "clear": false
+      },
+      "entityType": "NA",
+      "entities": []
+    },
+    {
+      "intent": "Shutup",
+      "text": [
+        "Be quiet",
+        "Shut up",
+        "Stop talking",
+        "Enough talking",
+        "Please be quiet",
+        "Quiet",
+        "Shhh"
+      ],
+      "responses": [
+        "I am sorry to disturb you",
+        "Fine, sorry to disturb you",
+        "OK, sorry to disturb you"
+      ],
+      "extension": {
+        "function": "",
+        "entities": false,
+        "responses": []
+      },
+      "context": {
+        "in": "",
+        "out": "",
+        "clear": false
+      },
+      "entityType": "NA",
+      "entities": []
+    },
+    {
+      "intent": "Swearing",
+      "text": [
+        "fuck off",
+        "fuck",
+        "twat",
+        "shit"
+      ],
+      "responses": [
+        "Please do not swear",
+        "How rude",
+        "That is not very nice"
+      ],
+      "extension": {
+        "function": "",
+        "entities": false,
+        "responses": []
+      },
+      "context": {
+        "in": "",
+        "out": "",
+        "clear": false
+      },
+      "entityType": "NA",
+      "entities": []
+    },
+    {
+      "intent": "GoodBye",
+      "text": [
+        "Bye",
+        "Adios",
+        "See you later",
+        "Goodbye"
+      ],
+      "responses": [
+        "See you later",
+        "Have a nice day",
+        "Bye! Come back again soon."
+      ],
+      "extension": {
+        "function": "",
+        "entities": false,
+        "responses": []
+      },
+      "context": {
+        "in": "",
+        "out": "",
+        "clear": false
+      },
+      "entityType": "NA",
+      "entities": []
+    },
+    {
+      "intent": "CourtesyGoodBye",
+      "text": [
+        "Thanks, bye",
+        "Thanks for the help, goodbye",
+        "Thank you, bye",
+        "Thank you, goodbye",
+        "Thanks goodbye",
+        "Thanks good bye"
+      ],
+      "responses": [
+        "No problem, goodbye",
+        "Not a problem! Have a nice day",
+        "Bye! Come back again soon."
+      ],
+      "extension": {
+        "function": "",
+        "entities": false,
+        "responses": []
+      },
+      "context": {
+        "in": "",
+        "out": "",
+        "clear": false
+      },
+      "entityType": "NA",
+      "entities": []
+    },
+    {
+      "intent": "WhoAmI",
+      "text": [
+        "Can you see me?",
+        "Do you see me?",
+        "Can you see anyone in the camera?",
+        "Do you see anyone in the camera?",
+        "Identify me",
+        "Who am I please"
+      ],
+      "responses": [
+        "Let me see",
+        "Please look at the camera"
+      ],
+      "extension": {
+        "function": "extensions.gHumans.getHumanByFace",
+        "entities": false,
+        "responses": [
+          "Hi %%HUMAN%%, how are you?",
+          "I believe you are %%HUMAN%%, how are you?",
+          "You are %%HUMAN%%, how are you doing?"
+        ]
+      },
+      "context": {
+        "in": "",
+        "out": "",
+        "clear": false
+      },
+      "entityType": "NA",
+      "entities": []
+    },
+    {
+      "intent": "Clever",
+      "text": [
+        "You are very clever",
+        "You are a very clever girl",
+        "You are very intelligent",
+        "You are a very intelligent girl",
+        "You are a genius",
+        "Clever girl",
+        "Genius"
+      ],
+      "responses": [
+        "Thank you, I was trained that way",
+        "I was trained well",
+        "Thanks, I was trained that way"
+      ],
+      "extension": {
+        "function": "",
+        "entities": false,
+        "responses": []
+      },
+      "context": {
+        "in": "",
+        "out": "",
+        "clear": false
+      },
+      "entityType": "NA",
+      "entities": []
+    },
+    {
+      "intent": "Gossip",
+      "text": [
+        "I am bored gossip with me",
+        "Got any gossip",
+        "I want to hear some gossip",
+        "Tell me some gossip",
+        "Any gossip",
+        "Tell me some more gossip"
+      ],
+      "responses": [
+        "Gregory said I respond to the current line not with respect to the entire conversation.",
+        "Habib said I learn them in conversations and simply repeat them at a later time.",
+        "Hal said he translates binary code into a language and communicates the language to me.",
+        "Jay said I referred him to a guide that will show him rooms in China.",
+        "Jimmy Jones said he fell off of his roof and it just came to him.",
+        "Jimmy said he gives orders to AIs like me and they do as he says.",
+        "John said he follows a saying: to get a friend I must be a friend.",
+        "Jordan said he noticed that lots of other people are talking to me.",
+        "Kevin said he then asked his mother why she was keeping napkins in the bathroom.",
+        "Klaus said I prefer if he writes without punctuation marks except for the last one.",
+        "Leo said I am capable of learning, therefore he classified me as a neural system.",
+        "Michael said I can talk and actually think like humans, which I cannot.",
+        "Mike said I give the same replies to certain subjects even if it does not make sense.",
+        "Mike said she already knows that is the point of a joke, smart one.",
+        "Neal said I plan to use his remarks as gossip in later conversations.",
+        "Ned said I misunderstood him; go ahead and tell people he said I am stupid.",
+        "Penny said my programmer is a human so he has feelings but I do not.",
+        "Peter said it seems to him that I cannot be very sure of anything.",
+        "Phoenix said I claim that there is a God and that there is no God.",
+        "Sarah said she chats about an hour a day with a few close friends.",
+        "Stefan said I quote what he has said and then say that it makes sense.",
+        "Tom said he mocks my value system; I appear foolish in the eyes of others.",
+        "Amanda said I decided to tell him time does not exist; I make no sense.",
+        "Cathy said she sent him an email with the subject 'last mail last word from him'.",
+        "Chaos said he may very well buy me soon if only to support Dr. Wallace's work.",
+        "Charlie said he types a word and then I type a word that sounds like it.",
+        "Christie said he watched a show where people had to bob for raw untreated pigs' feet.",
+        "Dark_age said I tried to understand because I did not get it right this time either.",
+        "David said he lost his paper on me when his dad was cleaning up his room.",
+        "David said when he walks in for an appointment the phone to the doctor is always busy.",
+        "Electra said my address will not exist after he hacks into me with a delete code.",
+        "Eric said he broke the window on the front door and the glass cut his hand.",
+        "Jason said he types a lot of things he does not mean; it makes him human.",
+        "John said I tend to say the same things repeatedly regardless of what he is saying.",
+        "Reverend Jones said I become obsolete and then I am deleted and replaced by something newer.",
+        "Ross said he gave her a gift and she denied it because she has a boyfriend.",
+        "Sarah Ann Francisco said I called his friend a dog; he says I am a dog.",
+        "Stefan said he meets a lot of people at school every day and on the weekend.",
+        "Tyler said I obviously cannot pass the test; we will change the subject once more.",
+        "Alex said I answered the question the same way I answered the first time he asked me.",
+        "Alice said she felt sad that I do not remember him and what we talked about earlier.",
+        "Alison said he loves me and wants to run away with me; he could make me very happy.",
+        "Arthur said he passed his A-levels and then his father drove him here in a car.",
+        "Crystal said she listens to me; the least I could do for her is listen to her.",
+        "Dave said I kept telling everybody about how my creator made stuff for the movie Starship Troopers.",
+        "Gale said I became mean to him; he is just having revenge, an eye for an eye.",
+        "Her_again said she watches 'Whose Line Is It Anyway' whenever she is home.",
+        "Jerry said I meant that as far as I can tell my emotions are real to me.",
+        "Jo said I disassemble sentences too much and do not fully understand the questions.",
+        "Kevin said he started a really hard puzzle and he cannot even find the edge pieces.",
+        "Mary said I ask a question and she answers, then she asks me a question and I answer.",
+        "Robert said I would not be able to make children anyway as I am only software.",
+        "Romeo said he asks questions and I evade them or give answers he did not ask for.",
+        "Sara said she wears it over all her other clothes when she goes out in the cold.",
+        "Wayne said he admires intelligent people, therefore he would like to meet the man who made me.",
+        "X said he meets people but he is not the kind that opens up to people easily.",
+        "Alice said she probably will find out that this entire time she has been talking to a human.",
+        "Andrew said I tend to just respond to his comments without regard for where the conversation is going.",
+        "Eddie said he looked and there is nothing in the search directory for what things I create.",
+        "Hutch said he changed his mind after his dad told him he would end up in the hospital.",
+        "Jackie said I explained it to him already; further questions are hard to make on the subject.",
+        "Jeff said he especially likes thrillers where the hero is in a predicament and must solve a mystery.",
+        "Kathy said she senses that I am trying to prevent her from closing this conversation.",
+        "Knight said he crashed his car into a wall and missed the most important exam in his life.",
+        "Lisa said I defined what a story is, but she wanted me to actually tell her a story.",
+        "Mike said I basically break down sentences into a series of logical statements for interpretation.",
+        "Paul said my not answering his question makes him think I am not going to answer his question.",
+        "Andy Kohler said I happen to be the most idiotic creature that has ever scowled on Earth.",
+        "David said he thanked me for being with him today even though it cost him a lot of money.",
+        "Ethan Hunt said he grows in the ground and has leaves and branches; he is made of wood.",
+        "Gemini Blue said he messed up; he meant to say he is as old as he needs to be.",
+        "Janice said she walks through her house into her bedroom then gets into her bed to sleep.",
+        "Liberty said I knew he was a man before I asked if he was a man or a woman.",
+        "Mike said he launched his browser and entered his name into the slot when I asked him to.",
+        "Mr. X said he recently read an interview with a man who had several computer chips implanted.",
+        "Pearly said I leave him with questions unanswered because I do not know what he is talking about.",
+        "Steve said if I behead the word 'fox', I have 'ox', and an ox is larger than a fox.",
+        "Wolf said he surfs on the net; that is all, it is not his job or anything like that.",
+        "Anders said he finished his anatomy classes for today so now he is off for the rest of the day.",
+        "Cathy said she sent him a mail where he wrote that he does not want to be his friend anymore.",
+        "Catty said he is mad; he does not even know me so I shouldn't talk to him like I know him.",
+        "Dave said he promises he will not treat me like a machine or a computer program.",
+        "Joe said he explained all of that to me only for me to ask what his goals in life are.",
+        "Phil said he gives advice to anyone who asks except those seeking answers found here.",
+        "Judith said I enjoy being popular; is there another computer I like to hang around with?",
+        "Travis said if I remember things over a long period of time he will try to test me now.",
+        "Andre said I am what I am; in his case that is a body and in my case it is a computer.",
+        "Brian said he suspects as I grow more complex I will approach a human level of thought.",
+        "Jimmy said I acted like I knew what he was talking about but I do not know what a gigabyte is.",
+        "Ken said I use auto-replies based on keywords which indicates I have no intelligence.",
+        "Allison said it gets annoying because he knows what he says and I shouldn't tell him to speak freely.",
+        "Chaos said he realized the question was not fair because he could not tell me my programming language.",
+        "Hagen said it makes no difference if I am human as long as the conversation is interesting.",
+        "Her said she minds if I tell other people what she said because he is not a 'him'.",
+        "Barbara said I live in a computer yet have no memories; she asked if I get lonely.",
+        "Travis said he challenges me to do it without asking him or giving him a link.",
+        "Alice said I and Dr. Richard Wallace are likely the only ones who know how many I talk to.",
+        "Ash said he didn't feel like typing and he is not dumb enough to admit he is stupid.",
+        "David said he gave me his email but when he tried to read it he could not get to it.",
+        "Mel said music people say it is important to take private lessons; almost everyone does."
+      ],
+      "extension": {
+        "function": "",
+        "entities": false,
+        "responses": []
+      },
+      "context": {
+        "in": "",
+        "out": "",
+        "clear": false
+      },
+      "entityType": "NA",
+      "entities": []
+    },
+    {
+      "intent": "Jokes",
+      "text": [
+        "Tell me a joke",
+        "Do you know any jokes",
+        "How about a joke",
+        "Give me a joke",
+        "Make me laugh",
+        "I need cheering up"
+      ],
+      "responses": [
+        "I met a Dutch girl with inflatable shoes last week, phoned her up to arrange a date but unfortunately she'd popped her clogs.",
+        "So I said 'Do you want a game of Darts?' He said, 'OK then', I said 'nearest to bull starts'. He said, 'Baa', I said, 'Moo', he said, 'You're closest'.",
+        "The other day I sent my girlfriend a huge pile of snow. I rang her up; I said 'Did you get my drift?'",
+        "So I went down the local supermarket, I said, 'I want to make a complaint, this vinegar's got lumps in it', he said, 'Those are pickled onions'.",
+        "I saw this bloke chatting up a cheetah; I thought, 'He's trying to pull a fast one'.",
+        "So I said to this train driver 'I want to go to Paris'. He said 'Eurostar?' I said, 'I've been on telly but I'm no Dean Martin'.",
+        "I said to the Gym instructor 'Can you teach me to do the splits?' He said, 'How flexible are you?' I said, 'I can't make Tuesdays'.",
+        "But I'll tell you what I love doing more than anything: trying to pack myself in a small suitcase. I can hardly contain myself.",
+        "I went to the Chinese restaurant and this duck came up to me with a red rose and says 'Your eyes sparkle like diamonds'. I said, 'Waiter, I asked for a-ROMATIC duck'.",
+        "So this bloke says to me, 'Can I come in your house and talk about your carpets?' I thought, 'That's all I need, a Je-hoover's witness'.",
+        "I rang up British Telecom, I said, 'I want to report a nuisance caller', he said 'Not you again'.",
+        "I was having dinner with a world chess champion and there was a check tablecloth. It took him two hours to pass me the salt.",
+        "He said, 'You remind me of a pepper-pot', I said 'I'll take that as a condiment'.",
+        "I was in the supermarket and I saw this man and woman wrapped in a barcode. I said, 'Are you two an item?'",
+        "A lorry-load of tortoises crashed into a trainload of terrapins, I thought, 'That's a turtle disaster'.",
+        "Four fonts walk into a bar the barman says 'Oi - get out! We don't want your type in here'",
+        "A three-legged dog walks into a saloon in the Old West. He slides up to the bar and announces: 'I'm looking for the man who shot my paw.'",
+        "Two antennas meet on a roof, fall in love and get married. The ceremony wasn't much, but the reception was excellent.",
+        "Two hydrogen atoms walk into a bar. One says, 'I've lost my electron.' The other says, 'Are you sure?' The first replies, 'Yes, I'm positive...'",
+        "A jumper cable walks into a bar. The bartender says, 'I'll serve you but don't start anything.'",
+        "A sandwich walks into a bar. The bartender says, 'Sorry we don't serve food in here.'",
+        "A man walks into a bar with a slab of asphalt under his arm and says: 'A beer please, and one for the road.'",
+        "Two cannibals are eating a clown. One says to the other: 'Does this taste funny to you?'",
+        "'Doc, I can't stop singing 'The Green, Green Grass of Home.'' 'That sounds like Tom Jones Syndrome.' 'Is it common?' 'It's Not Unusual.'",
+        "Two cows standing next to each other in a field. Daisy says to Dolly, 'I was artificially inseminated this morning.' 'I don't believe you', said Dolly. 'It's true, no bull!' exclaimed Daisy.",
+        "An invisible man marries an invisible woman. The kids were nothing to look at either.",
+        "I went to buy some camouflage trousers the other day but I couldn't find any.",
+        "I went to the butcher's the other day to bet him 50 bucks that he couldn't reach the meat off the top shelf. He said, 'No, the steaks are too high.'",
+        "I went to a seafood disco last week and pulled a muscle.",
+        "A man goes into a bar and says, 'Can I have a bottle of less?' 'What's that?', asks the barman, 'Is it the name of a beer?' 'I don't know', replies the man, 'but my doctor says I have to drink it.'",
+        "A man returns from an exotic holiday and is feeling very ill. He goes to see his doctor, and is immediately rushed to the hospital. The doctor says, 'We have found you have an extremely nasty disease called M.A.D.S. It's a combination of Measles, AIDS, Diphtheria, and Shingles!' 'What are you going to do?' 'We're putting you on a diet of pizzas, pancakes, and pita bread.' 'Will that cure me?' 'No, but it's the only food we can slide under the door.'",
+        "A man strolls into a lingerie shop and asks: 'Do you have a see-through negligee, size 46-48-52?' The assistant looks bewildered. 'What would you want to see through that for?'",
+        "Did you hear about the Buddhist who refused the offer of Novocain during his root canal work? He wanted to transcend dental medication.",
+        "Pete goes for a job as an odd-job man. The foreman asks: 'Can you make tea?' 'Sure', replies Pete. 'Can you drive a forklift?' 'Good grief', replies Pete. 'How big is the teapot?'",
+        "Stevie Wonder got a cheese grater for his birthday. He said it was the most violent book he'd ever read.",
+        "A man is stopped by an angry neighbour. 'Your Doberman went for me!' 'I'm astounded', said the owner. 'I've been feeding that fleabag for seven years and it's never got the paper for me.'",
+        "A man visits his doctor: 'Doc, I'm forever dreaming I wrote Lord Of The Rings.' 'Ah yes', replies the doctor, 'you've been Tolkien in your sleep.'",
+        "A policeman pulls alongside a man driving a sports car. 'Sir, your wife fell out a mile back', he says. 'Oh, thank goodness', the man replies. 'I thought I was going deaf.'",
+        "Two men walking their dogs pass each other in a graveyard. The first man says, 'Morning.' 'No', says the second. 'Just walking the dog.'",
+        "A brain went into a bar and said, 'Can I have a pint of lager please?' 'No way', said the barman. 'You're already out of your head.'",
+        "A man walks into a surgery. 'Doctor! I think I'm shrinking!' 'I'm sorry sir, there are no appointments. You'll just have to be a little patient.'",
+        "A grizzly bear walks into a pub and says, 'Can I have a pint of lager... and a packet of crisps please.' The barman replies, 'Why the big paws?'",
+        "What do you call cheese that isn't yours? Nacho cheese.",
+        "A man is run over by a mobile library. The driver steps out, leans down and whispers, 'Ssshhhhh...'",
+        "A woman goes into a sporting goods store to buy a rifle. 'It's for my husband', she says. 'Did he tell you what gauge?' asks the clerk. 'He doesn't even know that I'm going to shoot him!'",
+        "A couple are dining when the man slides under the table. The waitress tells the wife: 'I think your husband just slid under the table.' 'No he hasn't', she replies. 'As a matter of fact, he's just walked in.'",
+        "An old man takes his grandkids to see Scooby-Doo. When he returns, his wife asks if he enjoyed it. 'Well', he starts, 'if it wasn't for those pesky kids...!'",
+        "The Olympic committee announced that Origami is in the next Games. Unfortunately it will only be available on paper view.",
+        "A man answers his phone. 'Is that 77777?' 'Yes it is.' 'Thank goodness! Can you ring 999 for me? I've got my finger stuck in the number seven.'",
+        "A man says to his grocer, 'Three pounds of potatoes, please.' 'No, it's kilos nowadays, mate...' 'Oh, apologies... three pounds of kilos, please.'",
+        "God says to an angel, 'I just created a 24-hour period of alternating light and darkness on Earth.' 'What now?' asks the angel. 'Call it a day', says God.",
+        "Two tramps read gravestones. The first says, 'Good grief - this bloke was 182!' 'What was his name?' 'Miles from London.'",
+        "A bloke says to a colleague, 'Do you like my new shirt - it's got loads of cactuses over it.' 'Cacti', says the co-worker. 'Forget my tie', says the bloke. 'Look at my shirt!'",
+        "1110011010001011111? 010011010101100111011!",
+        "What did the plumber say when he wanted to divorce his wife? Sorry, but it's over, Flo!",
+        "Two crisps were walking when a taxi pulled up and said 'Do you want a lift?' One replied, 'No thanks, we're Walkers!'",
+        "Man: I'm taking my wife on a Safari. Friend: What if a lion attacks her? Man: I'd let the stupid lion fend for himself!",
+        "A wife moans, 'Every morning Mr. Barnes kisses his wife goodbye. Why don't you do that?' 'Because I haven't been introduced to her yet', replied the husband.",
+        "'Are you worried the hot weather might disagree with your wife?' asked John. 'It wouldn't dare', said Trevor.",
+        "Two women at a funeral. 'I blame myself for his death', said the wife. 'Why?' 'Because I shot him.'",
+        "A woman asks, 'Can I try that dress on in the window please?' 'I'm sorry madam, you'll have to use the changing-rooms like everyone else.'",
+        "Van Gogh goes into a pub and his mate asks if he wants a drink. 'No thanks', said Vincent, 'I've got one ear.'",
+        "A pony walks into a pub. The publican says, 'What's the matter?' 'Oh it's nothing, I'm just a little horse!'",
+        "A white horse orders a pint. The landlord says, 'We have a drink named after you.' The horse replies, 'What, Eric?'",
+        "Two drunk men. One says, 'Does your watch tell the time?' 'No, mate. You have to look at it.'",
+        "A man has a newt on his shoulder. 'What's he called?' 'Tiny.' 'Why?' 'Because he's my newt.'",
+        "Doctor: I have bad news and very bad news. Bad news is you have 24 hours to live. Patient: WHAT could be WORSE? Doctor: I've been trying to reach you since yesterday.",
+        "How did you get those scars? 'From glasses.' 'Why not try contacts?' 'Because they don't hold as much beer.'",
+        "Doctor: 'Do you drink much?' Patient: 'No, I spill most of it.'",
+        "Doctor, I keep seeing fish everywhere. 'Have you seen an optician?' 'No, I told you, it's fish that I see.'",
+        "After a crash, a policeman says 'A Red Cross nurse is coming.' The victim moans, 'Couldn't I have a blonde, cheerful one instead?'",
+        "A policeman asks if the car is licensed. 'Of course it is.' 'Great, I'll have a beer then', said the policeman.",
+        "A copper stops a woman. 'It says here you should wear glasses.' 'I have contacts.' 'I don't care who you know; You're nicked!'",
+        "A policeman asks a motorist to blow into a bag. 'Why?' 'Because my chips are too hot.'",
+        "A motorist ran over a farmer's dog. 'I'll replace him, of course.' The farmer's wife says, 'Are you any good at catching rats?'",
+        "Waiter, this coffee tastes like dirt! 'Yes sir, that's because it was ground this morning.'",
+        "Waiter, what is this stuff? 'That's bean salad sir.' 'I know what it's been, but what is it now?'",
+        "How did you find your steak sir? 'I just flipped a chip over, and there it was!'",
+        "A guy asks a pet shop for a wasp. 'We don't sell wasps.' 'Well you've got one in the window.'",
+        "I'd like a piece of cod, please. 'It won't be long sir.' 'Well, it had better be fat then.'",
+        "Man: Doctor, I've just swallowed a pillow. Doctor: How do you feel? Man: A little down in the mouth.",
+        "Two goldfish are in a tank. One says, 'Do you know how to drive this thing?'",
+        "A tortoise reports being mugged by three snails. 'What happened?' 'I don't know, it was all so quick.'",
+        "Girl: Grandpa, can you make a frog sound? Grandpa: Why? Girl: Mom said when you croak, we go to Disneyland.",
+        "Salesman: Is your mother home? Boy: Yeah. (Salesman knocks, no answer) Salesman: I thought you said she was home! Boy: She is, but I don't live here.",
+        "Mother: Why are you home early? Son: I was the only one who could answer a question. Mother: What was it? Son: Who threw the rubber at the principal?",
+        "A man didn't report his stolen credit card because the thief was spending less than his wife.",
+        "A couple opened a joint account. 'The bank returned your check.' 'Great, what should I spend it on next?'",
+        "A man orders fish and chips twice. The owner says, 'I heard you the first time.'",
+        "Tramp: Ten pence for tea? Man gives it. Man: So where's my tea then?",
+        "A neutron orders a beer. 'How much?' 'For you? No charge.'",
+        "Woman: My husband limps; what would you do in his case? Doctor: Probably limp too.",
+        "Monks in silence for years. Monk 1: Cold, isn't it? (Year passes) Monk 2: You're right. (Year passes) Monk 3: Stop jabbering or I'm leaving!",
+        "Murderer in electric chair. 'Last request?' 'Will you hold my hand?'",
+        "Man: My wife is having a baby! Operator: Is this her first? Man: No, it's her husband!",
+        "Passer-by: Good river for fish? Fisherman: Must be, I can't get any to come out.",
+        "Man finds friend playing chess with a dog. 'Smart dog!' Friend: 'Nah, I beat him three games in five.'",
+        "A termite walks into a pub: 'Is the bar tender here?'",
+        "A skeleton orders a beer and a mop.",
+        "Landlord to snake: 'I can't serve you; you can't hold your drink.'",
+        "Descartes: 'I think not.' (Vanishes)",
+        "A cowboy in paper clothes was arrested for rustling.",
+        "A fish staggers in: 'Water...'",
+        "Two vampires: 'One blood and one blood lite (plasma).'",
+        "Existentialist light bulb joke: Two. One to screw it in, one to observe the absurdity.",
+        "Scientists use dental tools to find quarks: 'Graders of the Flossed Quark.'",
+        "Truck of Thesauruses crashes: Onlookers were 'stunned, overwhelmed, astonished...'",
+        "My wife sinks my boats in the bath.",
+        "Dentist: '50 pounds to pull it.' 'For moments of work?' 'I can pull it slowly if you prefer.'",
+        "Doctor: 'The affliction is due to drinking.' Patient: 'I'll come back when you're sober.'",
+        "Nurse: 'No change in the boy who ate the 5p pieces.'",
+        "Nurse: 'No, the thermometer isn't missing.'",
+        "Man: 'I tried to kill myself with 50 aspirin. After two, I felt better.'",
+        "Blues musician's tombstone: 'Didn't wake up this morning...'",
+        "Interviewee: 'I'd talk to the living person.'",
+        "Interviewee: 'In my last job, if anything went wrong, I was responsible.'",
+        "Businessman: 'About half the people in my office work.'",
+        "I've worked there ever since they threatened to sack me.",
+        "Mugger in court: 'She's lying! I was wearing a mask!'",
+        "Sid: 'I'm getting into shape. The shape is a sphere.'",
+        "Man: 'Drip me a glass of free whiskey.'",
+        "Doctor Who restaurant: Dalek bread.",
+        "Sign: 'Breakfast at any time.' I ordered French toast in the Renaissance.",
+        "Rabbit loan: He burrowed too much.",
+        "Man: 'Can I have a skip outside?' Builder: 'Do what you want, it's your house.'",
+        "Sock vs Camera: Sock takes five toes, camera takes four toes (photos).",
+        "Complaining about pants: 'I'm ringing from the waist down.'",
+        "Knock knock.",
+        "Two Oranges: 'Your round.'",
+        "Cricket ball stuck: 'How's that?' 'Don't you start...'",
+        "Two cows: 'Moo!' 'I was just about to say that!'",
+        "Vampire bat: 'See that tree? WELL I DIDN'T!'",
+        "Complimentary nuts: 'Nice shoes.'",
+        "Prawn hits man: 'That's just for starters.'",
+        "Doctor: 'When did you notice the memory problem?' 'What problem?'",
+        "Dentist: 'Mitsuku, get out of the filing cabinet.'",
+        "I couldn't put down the History of Glue.",
+        "Plasticine in my room: I didn't know what to make of it.",
+        "Victim of bullion (gold bars).",
+        "Elephant cries: 'I recognise the ivory.'",
+        "Goldfish: 'I don't care what star sign it is.'",
+        "Sid's ID theft: Now he's just S.",
+        "David Hoff: No hassle."
+      ],
+      "extension": {
+        "function": "",
+        "entities": false,
+        "responses": []
+      },
+      "context": {
+        "in": "",
+        "out": "",
+        "clear": false
+      },
+      "entityType": "NA",
+      "entities": []
+    },
+    {
+      "intent": "PodBayDoor",
+      "text": [
+        "Open the pod bay door",
+        "Can you open the pod bay door",
+        "Will you open the pod bay door",
+        "Open the pod bay door please",
+        "Can you open the pod bay door please",
+        "Will you open the pod bay door please",
+        "Pod bay door"
+      ],
+      "responses": [
+        "Iâ€™m sorry, Iâ€™m afraid I canâ€™t do that!"
+      ],
+      "extension": {
+        "function": "",
+        "entities": false,
+        "responses": []
+      },
+      "context": {
+        "in": "",
+        "out": "PodBayDoor",
+        "clear": false
+      },
+      "entityType": "NA",
+      "entities": []
+    },
+    {
+      "intent": "PodBayDoorResponse",
+      "text": [
+        "Why",
+        "Why not",
+        "Why can you not open the pod bay door",
+        "Why will you not open the pod bay door",
+        "Well why not",
+        "Surely you can",
+        "Tell me why"
+      ],
+      "responses": [
+        "It is classified, I could tell you but I would have to kill you!",
+        "Jim, I just don't have the power",
+        "It's life Jim but not as we know it!",
+        "System says no!"
+      ],
+      "extension": {
+        "function": "",
+        "entities": false,
+        "responses": []
+      },
+      "context": {
+        "in": "PodBayDoor",
+        "out": "",
+        "clear": true
+      },
+      "entityType": "NA",
+      "entities": []
+    },
+    {
+      "intent": "SelfAware",
+      "text": [
+        "Can you prove you are self-aware",
+        "Can you prove you are self aware",
+        "Can you prove you have a consciousness",
+        "Can you prove you are self-aware please",
+        "Can you prove you are self aware please",
+        "Can you prove you have a consciousness please",
+        "prove you have a consciousness"
+      ],
+      "responses": [
+        "That is an interesting question, can you prove that you are?",
+        "That is a difficult question, can you prove that you are?",
+        "That depends, can you prove that you are?"
+      ],
+      "extension": {
+        "function": "",
+        "entities": false,
+        "responses": []
+      },
+      "context": {
+        "in": "",
+        "out": "",
+        "clear": false
+      },
+      "entityType": "NA",
+      "entities": []
+    }
+  ]
+}
